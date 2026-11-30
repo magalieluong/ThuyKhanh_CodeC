@@ -95,9 +95,9 @@ void tan_suat_ky_tu(char*str) {
 		for (int i = 0; i < strlen(str); i++) {
 			xuat_hien = 0; //reset số đang xét
 			dem = 0; //reset số lần đếm
-			if (isspace(str[i])) { //nhớ skip dấu cách
-				continue;
-			}
+			//if (isspace(str[i])) { //tính dấu cách cũng là ký tự
+			//	continue;
+			//}
 			for (int h = 0;h < i;h++) {
 				if (str[i] == str[h]) { //check xem số đó có từng xuất hiện hay chưa
 					xuat_hien = 1;//xuất hiện trước đó, đã tính r thì báo xuất hiện r ko tính nữa
@@ -119,7 +119,7 @@ void tan_suat_ky_tu(char*str) {
 }  void chuan_hoa(char* ten) { //ten là vị trí địa chỉ không phải giá trị tại địa chỉ đó
 	char kq[100] = { 0 };
 	int dem = 0;
-	for (int i = 0;i < strlen(ten);i++) {
+	for (int i = 0;i < strlen(ten);i++) { //dùng for hay dùng while(*str!=0) cũng được
 		if (isspace(ten[i])) { //*ten là giá trị tại địa chỉ đó
 			if ( i ==0 || ten[i - 1] == ' ' || i == strlen(ten) - 1){
 				continue;
@@ -133,8 +133,10 @@ void tan_suat_ky_tu(char*str) {
 		} dem++;
 	} if (dem > 0 && isspace(kq[dem - 1])) {
 		kq[dem - 1] = '\0';
-	}printf("Ten sau khi chuan hoa la: %s\n",kq);
-}int tim_ki_tu_dau_tien(char* str, char c) {
+	} 
+	printf("Ten sau khi chuan hoa la: %s\n",kq);
+}
+int tim_ki_tu_dau_tien(char* str, char c) {
 	int i = 0;
 	while (str[i] != '\0') {
 		if (str[i] == c) {
@@ -142,16 +144,39 @@ void tan_suat_ky_tu(char*str) {
 			break;
 		} i++;
 	}
-	return -1;
+	return NULL;
 	int kq = 0;
 	//kq = strchr(*str, c);
 	//kq != NULL ? printf("Vi tri xuat hien dau tien cua ky tu trong chuoi la: %d", kq) : printf("Ky tu %c khong ton tai trong chuoi", c);
 }
-void noi_chuoi(char* ketqua, char* chuoi1, char* chuoi2) {
-	strcpy(ketqua, chuoi1); //copy họ vào kết quả
-	strcat(ketqua, ", ");
-	strcat(ketqua, chuoi2);
-}void trich_xuat_ten_mien(char* email, char username[], char domain[]) {
+void noi_chuoi(char* chuoi1, char* chuoi2) {
+	//strcpy(ketqua, chuoi1); //copy họ vào kết quả
+	//strcat(ketqua, ", ");
+	//strcat(ketqua, chuoi2);
+	while (*chuoi1 != '/0') {
+		chuoi1++;
+	}while (*chuoi2 != '/0') {
+		*chuoi1 = *chuoi2;
+		chuoi1++;
+		chuoi2++;
+	}
+} int tim_chuoi_con(char* chuoi1, char* chuoi2) {
+	int i = 0;
+	int j = 0;
+	while (chuoi1[i] != '\0') {
+		if (chuoi1[i] == chuoi2[j]) {
+			j++;
+			if (chuoi2[j] == '\0') {
+				printf("Tim thay chuoi 2 trong chuoi 1 tai vi tri: %d", i - j);
+				j = 0;
+			}
+		}
+		else {
+			i++;
+		}
+}
+
+void trich_xuat_ten_mien(char* email, char username[], char domain[]) {
 	int tim_thay = 0;
 	int a = 0; int b = 0;
 	for (int i = 0;i < strlen(email);i++) {

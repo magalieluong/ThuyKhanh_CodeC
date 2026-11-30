@@ -1275,46 +1275,61 @@ int main(void) {
 	//}
 
 	//Bài 5: Đếm tần suất xuất hiện của ký tự: Nhập một chuỗi, viết hàm thống kê số lần xuất hiện của từng ký tự và tìm ký tự xuất hiện nhiều nhất
-	//char str[] = "Xin chao ngay moi tot lanh";
-	//tan_suat_ky_tu(str);
+	//char str[] = "Chao xin ban";
+	//tan_suat_ky_tu(str); 
 	//}
+	// có thể tham khảo thêm bài mảng 128 phần tử sử dụng bảng mã ascii
+	// giả sử số 72 khi %c sẽ thành kí tự 'H'
+	// giả sử kí tự khi %d cũng sẽ thành số theo bảng mã ascii
 
 	//Bài 6: chuẩn hóa chuỗi họ tên: Viết hàm xóa khoảng trắng thừa ở đầu, cuối và giữa các từ; viết hóa chữ cái đầu mỗi từ và viết thường các chữ cái còn lại.
 	// Chỉ yêu cầu xử lý chuỗi tiếng Anh không dấu.
-		char ten[] = " luOng thuY khanH     ";
-		chuan_hoa(ten); printf("hi");
-	}
+	// Mục tiêu chuẩn hóa thẳng trên tên ra ngoài hàm
+	//	char ten[] = " luOng thuY khanH     ";
+	//	chuan_hoa(ten);
+	//	//printf("Ten sau khi chuan hoa la: %s\n", ten);
+	//}
+	// hoặc có thể sử dụng 2 biến i j gán ngược: giả sử '  luOnG' trong khi i chạy đến 'l' thì gán cho j chạy vô index và uppercase
+	// ban đầu là ' '->'L'
+	// rồi i chạy đến 'u' thì gán j index 2 = u tức ' '->'u' 
+
 
 	//Bài 7: viết hàm tìm vị trí xuất hiện đầu tiên của một ký tự trong chuỗi (trả về con trỏ trỏ đến vị trí đó)
+	// phải return địa chỉ - về check lại thêm nha
 	//	int vi_tri = 0;
 	//	char chu = 'a';
 	//	char chuoi[] = "Slay nha ba";
 	//	printf("Vui long nhap vao chu cai can tim: \n"); scanf("%c", &chu);
 	//	vi_tri = tim_ki_tu_dau_tien(chuoi, chu);
-	//	vi_tri != NULL ? printf("Vi tri xuat hien dau tien cua ky tu trong chuoi la: %d", vi_tri+1):printf("Ky tu %c khong ton tai trong chuoi", chu);
+	//	vi_tri != NULL ? printf("Vi tri xuat hien dau tien cua ky tu trong chuoi la: %d va co dia chi %d", vi_tri+1, &vi_tri):printf("Ky tu %c khong ton tai trong chuoi", chu);
 	//}
 
 	//Bài 8: Viết hàm nối 2 chuỗi sử dụng con trỏ
-//	char chuoi_1[] = "Hello moi nguoi";
+	// chỉ sử dụng con trỏ không dùng thư viện có sẵn :^)
+	// xem lại thêm 
+//	char chuoi_1[100] = "Hello moi nguoi";
 //	char chuoi_2[] = "lai la Jenny day";
 //	char ket_qua[50] = { 0 };
-//	noi_chuoi(ket_qua, chuoi_1, chuoi_2);
-//	printf("Ket qua noi chuoi la: %s\n", ket_qua);
+//	noi_chuoi(chuoi_1, chuoi_2);
+//	printf("Ket qua noi chuoi la: %s\n", chuoi_1);
 //}
 
 // Bài 9: Kiểm tra chuỗi B có xuất hiện trong chuỗi A hay không bằng con trỏ 
-//	char chuoi_1[] = "Hom nay troi dep, toi muon di dao";
-//	char chuoi_2[] = "toi muon di dao";
-//	int vi_tri = 0;
-//	char*kq = strstr(chuoi_1, chuoi_2); //strstr tìm chuỗi con trong chuỗi bố, tìm = con trỏ để chút tìm vị trí
-//	if (kq == NULL) {
-//		printf("Chuoi B khong xuat hien trong chuoi A");
-//	}
-//	else {
-//		vi_tri = kq - chuoi_1; //string cũng là địa chỉ, lấy 2 địa chỉ trừ nhau
-//		printf("Chuoi B xuat hien tai vi tri %d trong chuoi A", vi_tri);
-//	}
-//}
+// 	Không sử dụng hàm có sẵn trong thư viện
+// Hàm kiểm tra thì trả về True False
+	char chuoi_1[] = "Hom nay troi dep, toi muon di dao";
+	char chuoi_2[] = "toi muon di dao";
+	tim_chuoi_con(chuoi_1, chuoi_2);
+	//int vi_tri = 0;
+	//char*kq = strstr(chuoi_1, chuoi_2); //strstr tìm chuỗi con trong chuỗi bố, tìm = con trỏ để chút tìm vị trí
+	//if (kq == NULL) {
+	//	printf("Chuoi B khong xuat hien trong chuoi A");
+	//}
+	//else {
+	//	vi_tri = kq - chuoi_1; //string cũng là địa chỉ, lấy 2 địa chỉ trừ nhau
+	//	printf("Chuoi B xuat hien tai vi tri %d trong chuoi A", vi_tri);
+	//}
+}
 
 // 10: Bài toán thực tế - Trích xuất tên miền (Domain) từ Email
 
