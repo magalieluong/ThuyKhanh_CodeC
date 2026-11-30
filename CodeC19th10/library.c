@@ -1,4 +1,5 @@
 #include <stdio.h> //để nhắc lệnh, có pragma once
+#include <ctype.h>
 float tinh_diem_tb(int diem_toan, int diem_ly, int diem_hoa)
 {
 	float diem_tb = 0; //khai báo
@@ -48,4 +49,122 @@ void hoan_doi(int *a, int *b) {
 	// nên tách nhỏ chương trình, 1 hàm không nên làm quá nhiều công việc
 	*du = a % b;
 
+}
+int do_dai_chuoi(char str[]) {
+	int len = 0;
+	while (*str != '\0') { // nhớ '\0' dấu đơn
+		len++;
+		str++; //nhớ update để while chạy tiếp nha
+	}
+	return len;
+}
+void in_hoa(char* str) {
+	while (*str != '\0') { // nhớ '\0' dấu đơn
+		*str = toupper(*str);
+		str++; //nhớ update nha
+	}
+} int tim_ki_tu(char* str, char c) {
+	int i = 0;
+	while (str[i] != '\0') {
+		if (str[i] == c) {
+			return i;
+		} i++;
+	}
+	return -1;
+} void ghep_ho_ten(char* ketqua, char* ho, char* ten) {
+	strcpy(ketqua, ho); //copy họ vào kết quả
+	strcat(ketqua, " ");
+	strcat(ketqua, ten);
+} void tim_max_min(int arr[], int len, int* max, int* min) {
+	*max = arr[0];
+	*min = arr[0];
+	for (int i = 0; i < len;i++) {
+		if (arr[i] > *max) {
+			*max = arr[i];
+		} if (arr[i] < *min) {
+			*min = arr[i];
+		}
+	}
+}
+
+void tan_suat_ky_tu(char*str) {
+		int xuat_hien = 0;
+		int dem = 0;
+		int nhieu_nhat = 0;
+		char ky_tu = 'a';
+		for (int i = 0; i < strlen(str); i++) {
+			xuat_hien = 0; //reset số đang xét
+			dem = 0; //reset số lần đếm
+			if (isspace(str[i])) { //nhớ skip dấu cách
+				continue;
+			}
+			for (int h = 0;h < i;h++) {
+				if (str[i] == str[h]) { //check xem số đó có từng xuất hiện hay chưa
+					xuat_hien = 1;//xuất hiện trước đó, đã tính r thì báo xuất hiện r ko tính nữa
+					break;//thoát khỏi vòng lặp h
+				}
+			} if (xuat_hien == 1) { //nếu xuất hiện r thì bỏ qua lượt lặp này
+				continue; //bỏ qua phần còn lại lượt lặp i
+			} for (int h = i;h < strlen(str);h++) { //đếm số lần xuất hiện trong lượt đầu tiên tìm được giá trị mới
+				if (str[i] == str[h]) {
+					dem++; //tìm thấy trùng thì đếm
+				}
+			} printf("%c xuat hien: %d lan\n", str[i], dem);
+			if (dem > nhieu_nhat) {
+				nhieu_nhat = dem;
+				ky_tu = str[i];
+			}
+		} 
+		printf("Ky tu xuat hien nhieu nhat la: %c", ky_tu);
+}  void chuan_hoa(char* ten) { //ten là vị trí địa chỉ không phải giá trị tại địa chỉ đó
+	char kq[100] = { 0 };
+	int dem = 0;
+	for (int i = 0;i < strlen(ten);i++) {
+		if (isspace(ten[i])) { //*ten là giá trị tại địa chỉ đó
+			if ( i ==0 || ten[i - 1] == ' ' || i == strlen(ten) - 1){
+				continue;
+			} kq[dem] = ten[i];
+		}
+		else if (dem == 0 || kq[dem - 1] == ' ') {
+			kq[dem] = toupper(ten[i]);
+		}
+		else {
+			kq[dem] = tolower(ten[i]);
+		} dem++;
+	} if (dem > 0 && isspace(kq[dem - 1])) {
+		kq[dem - 1] = '\0';
+	}printf("Ten sau khi chuan hoa la: %s\n",kq);
+}int tim_ki_tu_dau_tien(char* str, char c) {
+	int i = 0;
+	while (str[i] != '\0') {
+		if (str[i] == c) {
+			return i;
+			break;
+		} i++;
+	}
+	return -1;
+	int kq = 0;
+	//kq = strchr(*str, c);
+	//kq != NULL ? printf("Vi tri xuat hien dau tien cua ky tu trong chuoi la: %d", kq) : printf("Ky tu %c khong ton tai trong chuoi", c);
+}
+void noi_chuoi(char* ketqua, char* chuoi1, char* chuoi2) {
+	strcpy(ketqua, chuoi1); //copy họ vào kết quả
+	strcat(ketqua, ", ");
+	strcat(ketqua, chuoi2);
+}void trich_xuat_ten_mien(char* email, char username[], char domain[]) {
+	int tim_thay = 0;
+	int a = 0; int b = 0;
+	for (int i = 0;i < strlen(email);i++) {
+		if (email[i] == '@') {
+			tim_thay = 1;
+			continue;
+		} if (tim_thay == 0) {
+			int a = strlen(username);
+			username[a] = email[i];
+		}
+		else {
+			int b = strlen(domain);
+			domain[b] = email[i];
+		}
+	}
 }

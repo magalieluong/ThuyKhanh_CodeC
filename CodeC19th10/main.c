@@ -1129,51 +1129,202 @@
 //	//Cú pháp tương đương : *(px + 1) với px[1] kể cả khi printf vẫn dùng được
 //}
 
+//#define _CRT_SECURE_NO_WARNINGS 
+//#include <stdio.h>
+//#include "lib.h" //thư viện do mình tự tạo thì gọi trong dấu nháy kép
+//
+//int main(void) { //hàm duy nhất không cần gọi cũng chạy
+//	in_duong_ke(10); //có printf sẵn nên khi gọi hàm không cần printf lần nữa
+//	printf("TINH DIEM TRUNG BINH \n");
+//	in_duong_ke(20);
+//	int toan = 8;
+//	int hoa = 7;
+//	int ly = 7;
+//	float diem_tb = tinh_diem_tb(toan, hoa, ly); //gán hàm với biến
+//	printf("Diem trung binh cua hoc sinh A la: %.2f\n", diem_tb); // in biến ra 
+//
+//	int toan1 = 8;
+//	int hoa1 = 9;
+//	int ly1 = 9;
+//	float diem_tb_1 = tinh_diem_tb(toan1, hoa1, ly1);  // nên khai báo biến để lưu nếu có nhu cầu tái sử dụng 
+//	printf("Diem trung binh cua hoc sinh B la: %.2f\n", diem_tb_1); 
+//
+//	// hoặc có thể ghi ngắn gọn như này nếu hiểu được và muốn gãy gọn code 
+//	printf("Diem trung binh cua hoc sinh C la: %.2f\n", tinh_diem_tb(10, 9, 9));
+//	in_duong_ke(20);
+//	printf("XEP LOAI\n");
+//	in_duong_ke(10);
+//	printf("Xep loai cua hoc sinh A la: %c\n", xep_loai(diem_tb));
+//	printf("Xep loai cua hoc sinh B la: %c\n", xep_loai(diem_tb_1)); 
+//	printf("Xep loai cua hoc sinh C la: %c\n", xep_loai(tinh_diem_tb(10, 9, 9))); //cũng có thể lồng ghép các hàm vô chung như này
+//	int a = 5;
+//	//tang_mot(a); // a là tham trị, không thể làm thay đổi giá trị của chính nó 
+//	// muốn = 6 thì a = tang_mot(a);
+//	tang_mot(&a); // truyền địa chỉ để thay đổi trực tiếp giá trị luôn
+//	// truyền địa chỉ hay còn được gọi là truyền tham chiếu
+//	printf("Bien a: %d\n", a); //vẫn là a=5 do int x trong hàm là 1 biến khởi tạo có địa chỉ mới và giá trị =6 sẽ lưu vào địa chỉ đó 
+//	int m = 7;
+//	int n = 8;
+//	hoan_doi(&m, &n);
+//	printf("Gia tri cua m bay gio la: %d\n", m); 
+//	printf("Gia tri cua n bay gio la: %d\n", n);
+//	int x = 10;
+//	int y = 3;
+//	int thuong = 0;
+//	int du = 0;
+//	chia_lay_du(x, y, &thuong, &du);
+//	printf("%d chia %d bang %d du %d \n", x, y, thuong, du); //muốn hành động với nhiêu cái giá trị thì truyền bấy nhiêu điạ chỉ
+//	// nên tách nhỏ chương trình, 1 hàm không nên làm quá nhiều công việc
+//
+//}
+
+
+// ---------------------CHUỖI-------------------------------
+//#define _CRT_SECURE_NO_WARNINGS 
+//#include <stdio.h>
+//int main (void) {
+//	char s1[] = { 'h','e','l','l','o','\0' }; s1[3] = 'k';
+//	printf("%s \n", s1);
+//	char s2[30] = "hello"; //	char* s2 = "hello"; khai báo như vậy thì trở thành hằng số không sửa được 
+//	//Khai báo chuỗi kích cỡ lớn 1 chút chứ thiếu chỗ chứa kí tự kết thúc là nó chạy thêm kí tự rác
+//	printf("%s \n", s2);
+//	//int c = 0;
+//	//while ((c = getchar()) != '\n' && c != EOF); // về hỏi lại, hình như để nếu scan 2 lần vào 1 giá trị thì cái này dùng reset giá trị để scan lại hả ?
+//	printf("Vui long nhap lai s2: \n");
+//	fgets(s2, 30, stdin); // nó scan cái \n nên đôi khi cần đổi lại \0 để kết thúc chuỗi
+//	printf("%s \n", s2);
+//}
+
+
+//#define _CRT_SECURE_NO_WARNINGS 
+//#include <stdio.h>
+//int main(void) {
+//	char ho[30] = "Nguyen";
+//	char ten[] = "An";
+//	char hoten[50] = { 0 };
+//	strcpy(hoten, ho);
+//	strcat(hoten, " ");
+//	strcat(hoten, ten);
+//	int len = strlen(hoten);
+//	printf("%s co do dai %d \n", hoten, len); 
+//	if (strcmp(ten, "An") == 0) {
+//		printf("Ban ten la An \n");
+//	}
+//	if (strcmp(ten, "Binh") < 0) {
+//		printf("An dung truoc Binh");
+//	} 
+//}
+
+
+//VD1: viết hàm tính độ dài chuỗi 
+//#define _CRT_SECURE_NO_WARNINGS 
+//#include "lib.h"
+//#include <stdio.h>
+//int main(void) {
+//	char str[] = "hello";
+//	int len = do_dai_chuoi(str);
+//	printf("Do dai cua chuoi la: %d\n", len);
+//}
+
+////VD2: viết hàm đổi cả chuỗi sang chữ in hoa ----- về xem code lại
+//#define _CRT_SECURE_NO_WARNINGS 
+//#include <stdio.h>
+//#include <ctype.h>
+//#include <string.h>
+//#include "lib.h"
+//int main(void) {
+//	char str[] = "hello ba nha";
+//	in_hoa(str);
+//	printf("Chuoi sau khi in hoa la: %s \n", str);
+
+//VD3: tìm kí tự 
+//	int vi_tri = tim_ki_tu(str, 'B');
+//	printf("Ki tu B trong chuoi nam o vi tri: %d\n", vi_tri);
+//}  
+
+
+// VD4: viết hàm ghép họ tên ghi kết quả vào con trỏ truyền vào tham số
+//#define _CRT_SECURE_NO_WARNINGS 
+//#include <stdio.h>
+//#include <ctype.h>
+//#include <string.h>
+//#include "lib.h"
+//int main(void) {
+//	char ho[] = "Nguyen";
+//	char ten[] = "An";
+//	char ketqua[50] = { 0 };
+//	ghep_ho_ten(ketqua, ho, ten);
+//	printf("Ho ten cua ban la: %s\n", ketqua);
+//}
+
+
+//// Luyện tập: viết hàm tìm gtln và gtnn trong mảng, trả kqua thông qua tham số con trỏ
 #define _CRT_SECURE_NO_WARNINGS 
 #include <stdio.h>
-#include "lib.h" //thư viện do mình tự tạo thì gọi trong dấu nháy kép
+#include <ctype.h>
+#include <string.h>
+#include "lib.h"
+int main(void) {
+	//	int arr[] = { 32,13,64,86,12,45,66 };
+	//	int max = 0;
+	//	int min = 0;
+	//	int len = sizeof(arr)/ sizeof(arr[0]);
+	//	tim_max_min(arr, len, &max, &min);
+	//	printf("Gia tri lon nhat cua mang la: %d\n", max);
+	//	printf("Gia tri nho nhat cua mang la: %d\n", min);
+	//}
 
-int main(void) { //hàm duy nhất không cần gọi cũng chạy
-	in_duong_ke(10); //có printf sẵn nên khi gọi hàm không cần printf lần nữa
-	printf("TINH DIEM TRUNG BINH \n");
-	in_duong_ke(20);
-	int toan = 8;
-	int hoa = 7;
-	int ly = 7;
-	float diem_tb = tinh_diem_tb(toan, hoa, ly); //gán hàm với biến
-	printf("Diem trung binh cua hoc sinh A la: %.2f\n", diem_tb); // in biến ra 
+	//Bài 5: Đếm tần suất xuất hiện của ký tự: Nhập một chuỗi, viết hàm thống kê số lần xuất hiện của từng ký tự và tìm ký tự xuất hiện nhiều nhất
+	//char str[] = "Xin chao ngay moi tot lanh";
+	//tan_suat_ky_tu(str);
+	//}
 
-	int toan1 = 8;
-	int hoa1 = 9;
-	int ly1 = 9;
-	float diem_tb_1 = tinh_diem_tb(toan1, hoa1, ly1);  // nên khai báo biến để lưu nếu có nhu cầu tái sử dụng 
-	printf("Diem trung binh cua hoc sinh B la: %.2f\n", diem_tb_1); 
+	//Bài 6: chuẩn hóa chuỗi họ tên: Viết hàm xóa khoảng trắng thừa ở đầu, cuối và giữa các từ; viết hóa chữ cái đầu mỗi từ và viết thường các chữ cái còn lại.
+	// Chỉ yêu cầu xử lý chuỗi tiếng Anh không dấu.
+		char ten[] = " luOng thuY khanH     ";
+		chuan_hoa(ten); printf("hi");
+	}
 
-	// hoặc có thể ghi ngắn gọn như này nếu hiểu được và muốn gãy gọn code 
-	printf("Diem trung binh cua hoc sinh C la: %.2f\n", tinh_diem_tb(10, 9, 9));
-	in_duong_ke(20);
-	printf("XEP LOAI\n");
-	in_duong_ke(10);
-	printf("Xep loai cua hoc sinh A la: %c\n", xep_loai(diem_tb));
-	printf("Xep loai cua hoc sinh B la: %c\n", xep_loai(diem_tb_1)); 
-	printf("Xep loai cua hoc sinh C la: %c\n", xep_loai(tinh_diem_tb(10, 9, 9))); //cũng có thể lồng ghép các hàm vô chung như này
-	int a = 5;
-	//tang_mot(a); // a là tham trị, không thể làm thay đổi giá trị của chính nó 
-	// muốn = 6 thì a = tang_mot(a);
-	tang_mot(&a); // truyền địa chỉ để thay đổi trực tiếp giá trị luôn
-	// truyền địa chỉ hay còn được gọi là truyền tham chiếu
-	printf("Bien a: %d\n", a); //vẫn là a=5 do int x trong hàm là 1 biến khởi tạo có địa chỉ mới và giá trị =6 sẽ lưu vào địa chỉ đó 
-	int m = 7;
-	int n = 8;
-	hoan_doi(&m, &n);
-	printf("Gia tri cua m bay gio la: %d\n", m); 
-	printf("Gia tri cua n bay gio la: %d\n", n);
-	int x = 10;
-	int y = 3;
-	int thuong = 0;
-	int du = 0;
-	chia_lay_du(x, y, &thuong, &du);
-	printf("%d chia %d bang %d du %d \n", x, y, thuong, du); //muốn hành động với nhiêu cái giá trị thì truyền bấy nhiêu điạ chỉ
-	// nên tách nhỏ chương trình, 1 hàm không nên làm quá nhiều công việc
+	//Bài 7: viết hàm tìm vị trí xuất hiện đầu tiên của một ký tự trong chuỗi (trả về con trỏ trỏ đến vị trí đó)
+	//	int vi_tri = 0;
+	//	char chu = 'a';
+	//	char chuoi[] = "Slay nha ba";
+	//	printf("Vui long nhap vao chu cai can tim: \n"); scanf("%c", &chu);
+	//	vi_tri = tim_ki_tu_dau_tien(chuoi, chu);
+	//	vi_tri != NULL ? printf("Vi tri xuat hien dau tien cua ky tu trong chuoi la: %d", vi_tri+1):printf("Ky tu %c khong ton tai trong chuoi", chu);
+	//}
 
-}
+	//Bài 8: Viết hàm nối 2 chuỗi sử dụng con trỏ
+//	char chuoi_1[] = "Hello moi nguoi";
+//	char chuoi_2[] = "lai la Jenny day";
+//	char ket_qua[50] = { 0 };
+//	noi_chuoi(ket_qua, chuoi_1, chuoi_2);
+//	printf("Ket qua noi chuoi la: %s\n", ket_qua);
+//}
+
+// Bài 9: Kiểm tra chuỗi B có xuất hiện trong chuỗi A hay không bằng con trỏ 
+//	char chuoi_1[] = "Hom nay troi dep, toi muon di dao";
+//	char chuoi_2[] = "toi muon di dao";
+//	int vi_tri = 0;
+//	char*kq = strstr(chuoi_1, chuoi_2); //strstr tìm chuỗi con trong chuỗi bố, tìm = con trỏ để chút tìm vị trí
+//	if (kq == NULL) {
+//		printf("Chuoi B khong xuat hien trong chuoi A");
+//	}
+//	else {
+//		vi_tri = kq - chuoi_1; //string cũng là địa chỉ, lấy 2 địa chỉ trừ nhau
+//		printf("Chuoi B xuat hien tai vi tri %d trong chuoi A", vi_tri);
+//	}
+//}
+
+// 10: Bài toán thực tế - Trích xuất tên miền (Domain) từ Email
+
+	//**Yêu cầu : **Cho một chuỗi chứa địa chỉ email, hãy tách lấy phần username(trước ký tự @) và phần domain(sau ký tự @) lưu vào 2 mảng khác nhau.
+	//	Ví dụ sử dung :
+	//	char* email = "abcdef@gmail.com";
+	//	char username[50] = { 0 };
+	//	char domain[50] = { 0 };
+	//	trich_xuat_ten_mien(email, username, domain);
+	//	printf("Email goc: %s\n", email);
+	//	printf("Username: %s\n", username); 
+	//	printf("Domain: %s\n", domain);
+	//}

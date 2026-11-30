@@ -8,3 +8,13 @@ int tich(int a, int b);
 void tang_mot(int x);
 void hoan_doi(int a, int b);
 int chia_lay_du(int a, int b);
+int do_dai_chuoi(char str[]); //hoặc nhận char*str, đều là địa chỉ
+void in_hoa(char* str);
+int tim_ki_tu(char* str, char c);
+void ghep_ho_ten(char*ketqua, char*ho, char*ten);
+void tim_max_min(int arr[], int len, int* max, int* min);
+int tan_suat_ky_tu(char* str);
+void chuan_hoa(char*ten);
+int tim_ki_tu_dau_tien(char* str, char c);
+void noi_chuoi(char* ketqua, char* chuoi1, char* chuoi2);
+void trich_xuat_ten_mien(char* email, char username[], char domain[]);
