@@ -24,6 +24,6 @@ void nhap_mang(int* arr, int n);
 void xuat_mang(int* arr, int n);
 int tinh_tong(int* arr, int n);
 float tinh_trung_binh(int* arr, int n);
-int sao_chep_mang(int*arr, int n);
+int* sao_chep_mang(int*arr, int n);
 void tach_mang(int*arr, int n);
 void dem_tan_suat(int* arr, int n);

@@ -24,6 +24,9 @@
     <ClCompile Include="extra.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="main2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="lib.h">

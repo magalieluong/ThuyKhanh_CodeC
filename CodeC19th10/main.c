@@ -1098,8 +1098,6 @@
 //}
 
 
-
-
 // -----------------------BÀI MỚI-----------------------------------
 //#define _CRT_SECURE_NO_WARNINGS 
 //#include <stdio.h>
@@ -1296,13 +1294,18 @@
 
 	//Bài 7: viết hàm tìm vị trí xuất hiện đầu tiên của một ký tự trong chuỗi (trả về con trỏ trỏ đến vị trí đó)
 	// phải return địa chỉ - về check lại thêm nha
-	//	int vi_tri = 0;
-	//	char chu = 'a';
-	//	char chuoi[] = "Slay nha ba";
-	//	printf("Vui long nhap vao chu cai can tim: \n"); scanf("%c", &chu);
-	//	vi_tri = tim_ki_tu_dau_tien(chuoi, chu);
-	//	vi_tri != NULL ? printf("Vi tri xuat hien dau tien cua ky tu trong chuoi la: %d va co dia chi %d", vi_tri+1, &vi_tri):printf("Ky tu %c khong ton tai trong chuoi", chu);
-	//}
+//char* vi_tri = NULL;
+//char chu = 'a';
+//char chuoi[] = "Slay nha ba";
+//printf("Vui long nhap vao chu cai can tim: \n");
+//scanf(" %c", &chu);
+//vi_tri = tim_ki_tu_dau_tien(chuoi, chu);
+//if (vi_tri != NULL) {
+//	printf("Vi tri xuat hien dau tien cua ky tu trong chuoi la: %td va co dia chi %p\n", vi_tri - chuoi + 1, (void*)vi_tri);
+//}
+//else {
+//	printf("Ky tu %c khong ton tai trong chuoi\n", chu);
+//}
 
 	//Bài 8: Viết hàm nối 2 chuỗi sử dụng con trỏ
 	// chỉ sử dụng con trỏ không dùng thư viện có sẵn :^)
@@ -1317,9 +1320,14 @@
 // Bài 9: Kiểm tra chuỗi B có xuất hiện trong chuỗi A hay không bằng con trỏ 
 //// 	Không sử dụng hàm có sẵn trong thư viện
 //// Hàm kiểm tra thì trả về True False
-//	char chuoi_1[] = "Hom nay troi dep, toi muon di dao";
-//	char chuoi_2[] = "toi muon di dao";
-//	tim_chuoi_con(chuoi_1, chuoi_2);
+//char chuoi_1[] = "Hom nay troi dep, toi muon di dao";
+//char chuoi_2[] = "toi muon di dao";
+//if (tim_chuoi_con(chuoi_1, chuoi_2)) {
+//	printf("Chuoi 2 co xuat hien trong chuoi 1\n");
+//}
+//else {
+//	printf("Chuoi 2 khong xuat hien trong chuoi 1\n");
+//}
 //	//int vi_tri = 0;
 //	//char*kq = strstr(chuoi_1, chuoi_2); //strstr tìm chuỗi con trong chuỗi bố, tìm = con trỏ để chút tìm vị trí
 //	//if (kq == NULL) {
@@ -1345,59 +1353,3 @@
 	//}
 
 
-
-
-// CẤP PHÁT BỘ NHỚ ĐỘNG
-//#define _CRT_SECURE_NO_WARNINGS 
-//#include <stdio.h>
-//#include <ctype.h>
-//#include <string.h>
-//#include <stdlib.h>
-//int main(void) {
-//	int arr[3];
-//	int n = 12;
-//	int* arr2 = malloc(n);
-//	free(arr2);
-//	int* arr3 = calloc(3, 4);
-//}
-//#define _CRT_SECURE_NO_WARNINGS
-//#include <stdio.h>
-//#include <ctype.h>
-//#include <string.h>
-//#include <stdlib.h>
-//#include "lib.h"
-//void main() {
-//	int n = 0;
-//	printf("Nhap n: ");
-//	scanf("%d", &n);
-//	int* arr = tao_mang(n);
-//	nhap_mang(arr, n);
-//	xuat_mang(arr, n);
-//	int tong = tinh_tong(arr, n);
-//	printf("Tong mang: %d\n", tong);
-//	float tb = tinh_trung_binh(arr, n);
-//	printf("Gia tri trung binh cua mang: %lf\n",tb);
-//	int*arr2 = sao_chep_mang(arr, n);
-//	arr2[0] = 100;
-//	xuat_mang(arr, n);
-//	xuat_mang(arr2, n);
-//	tach_mang(arr, n);
-//	free(arr);
-//	free(arr2);
-//}
-
-#define _CRT_SECURE_NO_WARNINGS
-#include <stdio.h>
-#include <ctype.h>
-#include <string.h>
-#include <stdlib.h>
-#include "lib.h"
-void main() {
-	int n = 0;
-	printf("Nhap n: ");
-	scanf("%d", &n);
-	int* arr = tao_mang(n);
-	nhap_mang(arr, n);
-	dem_tan_suat(arr, n);
-	free(arr);
-}
