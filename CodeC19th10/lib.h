@@ -27,3 +27,5 @@ float tinh_trung_binh(int* arr, int n);
 int* sao_chep_mang(int*arr, int n);
 void tach_mang(int*arr, int n);
 void dem_tan_suat(int* arr, int n);
+//typedef struct phan_so;
+//phan_so nhan_phan_so(phan_so a, phan_so b);

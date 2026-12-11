@@ -3,6 +3,7 @@
 #include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
+#include "lib.h"
 float tinh_diem_tb(int diem_toan, int diem_ly, int diem_hoa)
 {
 	float diem_tb = 0; //khai báo
@@ -331,3 +332,4 @@ void dem_tan_suat(int* arr, int n)
 	printf("So %d xuat hien nhieu nhat: %d lan\n", so_xuat_hien_nhieu_nhat, so_lan_xuat_hien_nhieu_nhat);
 	free(dem_tan_suat);
 }
+
