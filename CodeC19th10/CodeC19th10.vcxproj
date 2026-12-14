@@ -139,6 +139,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="14th11.c" />
     <ClCompile Include="baimoi.c" />
     <ClCompile Include="extra.c" />
     <ClCompile Include="library.c" />

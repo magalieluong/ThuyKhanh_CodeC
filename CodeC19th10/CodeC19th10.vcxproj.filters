@@ -30,6 +30,9 @@
     <ClCompile Include="baimoi.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="14th11.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="lib.h">

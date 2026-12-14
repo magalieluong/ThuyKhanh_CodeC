@@ -367,7 +367,7 @@ double tinh_diem_trung_binh(double diem_toan, double diem_van) {
 	return diem_tb;
 }
 void hoc_sinh_gioi_toan(hoc_sinh*hoc_sinh_t,int n) {
-	double max_toan = hoc_sinh_t[0].diem_toan;
+	float max_toan = hoc_sinh_t[0].diem_toan;
 	hoc_sinh hs_gioi_toan = hoc_sinh_t[0];
 	for (int i = 1; i < n;i++) {
 		if (hoc_sinh_t[i].diem_toan > max_toan) {
@@ -378,7 +378,7 @@ void hoc_sinh_gioi_toan(hoc_sinh*hoc_sinh_t,int n) {
 	in_hoc_sinh(hs_gioi_toan);
 }
 void hoc_sinh_tb_cao(hoc_sinh* hoc_sinh_t,double*diem_tb,int n) {
-	double max_tb = diem_tb[0];
+	float max_tb = diem_tb[0];
 	hoc_sinh hs_tb_cao = hoc_sinh_t[0];
 	for (int i = 1; i < 5;i++) {
 		if (diem_tb[i] > max_tb) {
@@ -387,5 +387,47 @@ void hoc_sinh_tb_cao(hoc_sinh* hoc_sinh_t,double*diem_tb,int n) {
 		}
 	}printf("Hoc sinh co diem trung binh cao nhat la: \n");
 	in_hoc_sinh(hs_tb_cao);
-	printf("Voi diem trung binh la: %.2lf", max_tb);
+	printf("Voi diem trung binh la: %.2f", max_tb);
+}
+void linked_list_init(linked_list* ll) { //hàm này dùng để gọi
+	ll->root_node = NULL; // giống ll.root_node = NULL
+	ll->size = 0; // buộc phải khởi tạo 2 này trước 
+}
+void linked_list_add_node(linked_list* ll, int value) { //add vô thêm node
+	node* n = malloc(sizeof(node)); //dùng malloc để chủ động free khi ko còn dùng 
+	n->value = value;
+	n->next_node = NULL;
+	if (ll->root_node == NULL) { //root_node mới khởi tạo nên =0
+		ll->root_node = n;
+		ll->size++;
+	}
+	else {
+		node* temp = ll->root_node; 
+		while (temp->next_node != NULL) { // nếu các next node của thẳng đầu không NULL tức nó đang lưu địa chỉ của số 2 
+			//-> temp ban đầu là số 1 thành số 2 rồi không null thì gắn số 3, đến khi null là chạy đến đứa cuối cùng
+			//-> temp đến NULL sẽ đang lưu giá trị của đứa cuối cùng
+			temp = (node*)temp->next_node;
+		} temp->next_node = n;
+		ll-> size++; //tăng size lên 1 đơn vị
+	}
+} 
+void linked_list_show_all_node(linked_list* ll) {
+	node* temp = ll->root_node; //đang lấy node đầu tiên
+	int i = 0;
+	while (temp->next_node != NULL) { // chạy đến thằng node cuối cùng 
+		printf("Gia tri cua node tai vi tri %d: %d\n", i, temp->value);
+		temp = (node*)temp->next_node; //cập nhật lại thành next node 
+		i++;
+	} printf("Gia tri cua node tai vi tri %d: %d\n", i, temp->value); // thằng cuối cùng next node bị NULL nên in riêng 
+	// hoặc dùng do while để không ra thêm dòng cuối cùng 
+}
+int* linked_list_get_value(linked_list* ll, int index) {
+	if (index >= ll->size || index <0) {
+		return -1; // out of range
+	}
+	node* temp = ll->root_node;//linked list tại vị trí root node
+	for (int i = 0; i < index;i++) {
+		temp = (node*)temp->next_node;
+	} //chạy xong 3 lần thì tới vị trí thứ 4 cần tìm sau đó lấy giá trị của nó 
+	return temp->value; // miễn return là thoát hàm 
 }

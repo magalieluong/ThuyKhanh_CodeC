@@ -51,3 +51,39 @@ phan_so tim_phan_so_lon_nhat(phan_so* arr, int a);
 double tinh_diem_trung_binh(double diem_toan, double diem_van);
 void hoc_sinh_gioi_toan(hoc_sinh*hoc_sinh_t,int n);
 void hoc_sinh_tb_cao(hoc_sinh* hoc_sinh_t, double* diem_tb,int n);
+typedef struct {
+	int a;
+	int b;
+} struct_t;
+typedef union {
+	int a;
+	short b;
+} union_t;
+typedef union {
+	unsigned char value;
+	struct {
+		char _0 : 1;
+		char _1 : 1;
+		char _2 : 1;
+		char _3 : 1;
+		char _4 : 1;
+		char _5 : 1;
+		char _6 : 1;
+		char _7 : 1;
+	}BIT; // 8 bit 1 byte 
+}byte_t;
+
+typedef struct { // giống muốn hỏi sđt C thì hỏi qua A, A hỏi B mà B có C => mình có C
+	int value; //giá trị của node đầu tiên
+	int* next_node;//địa chỉ của node kế tiếp
+}node; //kiểu dữ liệu dùng để lưu 1 đối tượng trong linked_list
+
+typedef struct {
+	node* root_node; //địa chỉ của node đầu tiên
+	int size;
+}linked_list; //tạo danh sách
+
+void linked_list_init(linked_list*ll);
+void linked_list_add_node(linked_list* ll, int value);
+void linked_list_show_all_node(linked_list* ll);
+int* linked_list_get_value(linked_list* ll, int index);
