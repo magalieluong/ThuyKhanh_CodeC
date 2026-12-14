@@ -333,3 +333,59 @@ void dem_tan_suat(int* arr, int n)
 	free(dem_tan_suat);
 }
 
+void in_hoc_sinh(hoc_sinh hs) {
+	printf("Thong tin hoc sinh: \n");
+	printf("Ten: %s\n", hs.ten);
+	printf("Tuoi: %d\n", hs.tuoi);
+	char* gioitinh[] = { "NAM","NU" }; //mảng convert giá trị
+	printf("Gioi tinh: %s\n", gioitinh[hs.gt]); //do NAM = 0; NU=1 => chạy vô index 0 thì nam, index 1 thì trả nữ
+	printf("Diem toan: %.2lf\n", hs.diem_toan);
+	printf("Diem van: %.2lf\n", hs.diem_van);
+}phan_so nhan_phan_so(phan_so a, phan_so b) {
+	int tu = a.tu_so * b.tu_so;
+	int mau = a.mau_so * b.mau_so;
+	phan_so kq = { tu,mau };
+	return(kq);
+}
+
+void in_phan_so(phan_so a) {
+	printf("Phan so c la: %d/%d\n", a.tu_so, a.mau_so);
+}
+phan_so tim_phan_so_lon_nhat(phan_so* arr, int a) {
+	phan_so ps_max = arr[0];
+	float gt_max = ps_max.tu_so * 1.0 / ps_max.mau_so;
+	for (int i = 0;i < a;i++) {
+		float gt = arr[i].tu_so * (1.0) / arr[i].mau_so;
+		if (gt > gt_max) {
+			ps_max = arr[i];
+			gt_max = gt;
+		}
+	} return ps_max;
+}
+double tinh_diem_trung_binh(double diem_toan, double diem_van) {
+	double diem_tb = (diem_toan + diem_van) / 2.0;
+	return diem_tb;
+}
+void hoc_sinh_gioi_toan(hoc_sinh*hoc_sinh_t,int n) {
+	double max_toan = hoc_sinh_t[0].diem_toan;
+	hoc_sinh hs_gioi_toan = hoc_sinh_t[0];
+	for (int i = 1; i < n;i++) {
+		if (hoc_sinh_t[i].diem_toan > max_toan) {
+			max_toan = hoc_sinh_t[i].diem_toan;
+			hs_gioi_toan = hoc_sinh_t[i];
+		}
+	} printf("Hoc sinh gioi toan nhat la: \n");
+	in_hoc_sinh(hs_gioi_toan);
+}
+void hoc_sinh_tb_cao(hoc_sinh* hoc_sinh_t,double*diem_tb,int n) {
+	double max_tb = diem_tb[0];
+	hoc_sinh hs_tb_cao = hoc_sinh_t[0];
+	for (int i = 1; i < 5;i++) {
+		if (diem_tb[i] > max_tb) {
+			max_tb = diem_tb[i];
+			hs_tb_cao = hoc_sinh_t[i];
+		}
+	}printf("Hoc sinh co diem trung binh cao nhat la: \n");
+	in_hoc_sinh(hs_tb_cao);
+	printf("Voi diem trung binh la: %.2lf", max_tb);
+}

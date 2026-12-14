@@ -1,51 +1,7 @@
 #include <stdio.h>
 #include "lib.h"
-//typedef struct {
-//    int tu_so;
-//    int mau_so;
-//} phan_so;
-//phan_so nhan_phan_so(phan_so a, phan_so b) {
-//    int tu = a.tu_so * b.tu_so;
-//    int mau = a.mau_so * b.mau_so;
-//    phan_so kq = { tu,mau };
-//    return(kq);
-//}
-typedef enum {
-    NAM, //máy mặc định =0
-    NU //máy mặc định =1
-}gioi_tinh;
-typedef struct {
-    char* ten;
-    int tuoi;
-    gioi_tinh gt; //chỉ có thể nam hoặc nữ, không thể mang giá trị khác
-    double diem_toan;
-    double diem_van;
-}hoc_sinh;
-//void in_phan_so(phan_so a) {
-//    printf("%d\%d",a.tu_so,a.mau_so);
-//}
-//phan_so tim_phan_so_lon_nhat(phan_so*arr,int a) {
-//    phan_so ps_max = arr[0]; 
-//    float gt_max = ps_max.tu_so / ps_max.mau_so;
-//    for (int i = 0;i < sizeof(arr);i++) {
-//        float gt = arr[i].tu_so * (1.0) / arr[i].mau_so;
-//        if (gt > gt_max) {
-//            ps_max = arr[i];
-//            gt_max = gt;
-//        }
-//    } return ps_max;
-//}
-void in_hoc_sinh(hoc_sinh hs) {
-    printf("Thong tin hoc sinh: \n");
-    printf("Ten: %s\n", hs.ten);
-    printf("Tuoi: %d\n", hs.tuoi);
-    char* gioitinh = ["NAM","NU"]; //mảng convert giá trị
-    printf("Gioi tinh: %s", gioitinh[hs.gt]); //do NAM = 0; NU=1 => chạy vô index 0 thì nam, index 1 thì trả nữ
-    printf("Diem toan: %lf\n", hs.diem_toan);
-    printf("Diem van: %lf\n", hs.diem_van);
-}
-
-void main() {
+#include <stdlib.h>
+int main (void) {
     //phan_so f = { .mau_so = 2, .tu_so = 3 }; // = 3/2, có thể gọi mẫu tử trước sau tùy ý
     //phan_so d = { 3,4 }; // mặc định tử 3 mẫu 4 theo thứ tự khai báo biến trong struct
     //phan_so arr1[] = { { 1,2 },{ 2,3 },{ 3,4 } };
@@ -58,10 +14,35 @@ void main() {
     //phan_so a = { 2,3 };
     //phan_so b = { 4,5 };
     //phan_so c = nhan_phan_so(a, b);
-    //in_phan_so(a);
+    //in_phan_so(c);
     //phan_so arr[] = { { 1,2 },{ 3,2 },{ 5,3 },{ 4,7 },{ 7,11 } };
     //phan_so lon_nhat = tim_phan_so_lon_nhat(arr,sizeof(arr)/sizeof(arr[0]));
-    //printf("Phan so lon nhat: %d\%d", lon_nhat.tu_so,lon_nhat.mau_so);
-    hoc_sinh hs1 = { "An",16,NAM,8.5,7.5 };
-    in_hoc_sinh(hs1);
+    //printf("Phan so lon nhat: %d/%d", lon_nhat.tu_so,lon_nhat.mau_so);
+    
+
+    //hoc_sinh hs1 = { "An",16,NAM,8.5,7.5 };
+    //in_hoc_sinh(hs1);
+
+    //bt1: viết hàm tính và trả ra điểm trung bình của 1 học sinh (điểm toán + điểm văn)/2
+    // khai báo mảng bao gồm 5 phần tử hoc_sinh_t, khởi tạo giá trị ban đầu cho nó
+    double diem_trung_binh = 0;
+    hoc_sinh hs1 = { "Duong",15,NU,9.8,9.1 };
+    hoc_sinh hs2 = { "Uyen",16,NU,8.8,8.5 };
+    hoc_sinh hs3 = { "Thu",17,NU,7.1,6.8 };
+    hoc_sinh hs4 = { "Thuy",17,NU,8.8,9.1 };
+    hoc_sinh hs5 = { "Minh",17,NAM,9.9,8.1 };
+    hoc_sinh hoc_sinh_t[] = { hs1,hs2,hs3,hs4,hs5 };
+    double diem_tb[5] = { 0 };
+    for (int i = 0; i < sizeof(hoc_sinh_t) / sizeof(hoc_sinh_t[0]);i++) {
+        diem_trung_binh = tinh_diem_trung_binh(hoc_sinh_t[i].diem_toan,hoc_sinh_t[i].diem_van);
+        diem_tb[i] = diem_trung_binh;
+        printf("Diem trung binh cua hoc sinh %s la: %.2lf\n", hoc_sinh_t[i].ten, diem_trung_binh);
+    } 
+
+    //bt2: viết hàm tìm học sinh giỏi toán nhất và in thông tin học sinh đó ra
+    hoc_sinh_gioi_toan(hoc_sinh_t,5); //cần mảng thì dùng địa chỉ
+
+    //bt3: viết hàm tìm học sinh có điểm trung bình cao nhất và in thông tin của học sinh đó ra
+    hoc_sinh_tb_cao(hoc_sinh_t, diem_tb,5);
+    return 0;
 }

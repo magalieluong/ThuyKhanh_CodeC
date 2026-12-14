@@ -29,3 +29,25 @@ void tach_mang(int*arr, int n);
 void dem_tan_suat(int* arr, int n);
 //typedef struct phan_so;
 //phan_so nhan_phan_so(phan_so a, phan_so b);
+typedef enum {
+	NAM, //máy mặc định =0
+	NU //máy mặc định =1
+}gioi_tinh;
+typedef struct {
+	char* ten;
+	int tuoi;
+	gioi_tinh gt; //chỉ có thể nam hoặc nữ, không thể mang giá trị khác
+	double diem_toan;
+	double diem_van;
+}hoc_sinh;
+void in_hoc_sinh(hoc_sinh hs);
+typedef struct {
+	int tu_so;
+	int mau_so;
+} phan_so;
+phan_so nhan_phan_so(phan_so a, phan_so b);
+void in_phan_so(phan_so a);
+phan_so tim_phan_so_lon_nhat(phan_so* arr, int a);
+double tinh_diem_trung_binh(double diem_toan, double diem_van);
+void hoc_sinh_gioi_toan(hoc_sinh*hoc_sinh_t,int n);
+void hoc_sinh_tb_cao(hoc_sinh* hoc_sinh_t, double* diem_tb,int n);
