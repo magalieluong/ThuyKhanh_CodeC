@@ -430,4 +430,67 @@ int* linked_list_get_value(linked_list* ll, int index) {
 		temp = (node*)temp->next_node;
 	} //chạy xong 3 lần thì tới vị trí thứ 4 cần tìm sau đó lấy giá trị của nó 
 	return temp->value; // miễn return là thoát hàm 
+} 
+void linked_list_get_removed(linked_list* ll, int index) {
+	if (index < 0 || index >= ll->size)
+	{
+		return;
+	}
+
+	node* temp = ll->root_node;
+
+	if (index == 0)
+	{
+		ll->root_node = temp->next_node;
+		free(temp);
+	}
+	else
+	{
+		for (int i = 0; i < index - 1; i++)
+		{
+			temp = temp->next_node;
+		}
+
+		node* node_xoa = temp->next_node;
+		temp->next_node = node_xoa->next_node;
+		free(node_xoa);
+	}
+
+	ll->size--;
+}
+void linked_list_insert(linked_list* ll, int value, int index) {
+	if (index < 0 || index > ll->size)
+	{
+		return;
+	}
+
+	node* node_moi = malloc(sizeof(node));
+
+	if (node_moi == NULL)
+	{
+		return;
+	}
+
+	node_moi->value = value;
+	node_moi->next_node = NULL;
+
+	if (index == 0)
+	{
+		node_moi->next_node = ll->root_node;
+		ll->root_node = node_moi;
+	}
+	else
+	{
+		node* temp = ll->root_node;
+
+		for (int i = 0; i < index - 1; i++)
+		{
+			temp = temp->next_node;
+		}
+
+		node_moi->next_node = temp->next_node;
+		temp->next_node = node_moi;
+	}
+
+	ll->size++;
 }

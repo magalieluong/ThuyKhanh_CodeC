@@ -21,7 +21,13 @@ int main(void) {
 	linked_list_add_node(&ll, 50);
 	linked_list_show_all_node(&ll);//xem 
 	linked_list_add_node(&ll, 60);// add thêm
-	linked_list_show_all_node(&ll);//xem sau add
+	//linked_list_show_all_node(&ll);//xem sau add
 	int value = linked_list_get_value(&ll, 3);
 	printf("Linked list value tai vi tri so 3: %d\n", value);
+	linked_list_get_removed(&ll, 4);
+	linked_list_insert(&ll, 13, 3);
+	printf("Linked list sau khi dieu chinh la: ");
+	linked_list_show_all_node(&ll);
+//viết hàm xóa 1 node trong linked list (tại vị trí bất kì)
+// viết hàm thêm 1 node trong linked list (tại vị trí bất kì)
 }

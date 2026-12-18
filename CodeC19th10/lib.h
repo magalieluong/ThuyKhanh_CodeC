@@ -82,8 +82,9 @@ typedef struct {
 	node* root_node; //địa chỉ của node đầu tiên
 	int size;
 }linked_list; //tạo danh sách
-
 void linked_list_init(linked_list*ll);
 void linked_list_add_node(linked_list* ll, int value);
 void linked_list_show_all_node(linked_list* ll);
 int* linked_list_get_value(linked_list* ll, int index);
+void linked_list_get_removed(linked_list* ll, int index);
+void linked_list_insert(linked_list* ll, int value,int index);
