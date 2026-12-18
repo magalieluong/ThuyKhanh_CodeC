@@ -421,7 +421,7 @@ void linked_list_show_all_node(linked_list* ll) {
 	} printf("Gia tri cua node tai vi tri %d: %d\n", i, temp->value); // thằng cuối cùng next node bị NULL nên in riêng 
 	// hoặc dùng do while để không ra thêm dòng cuối cùng 
 }
-int* linked_list_get_value(linked_list* ll, int index) {
+int* linked_list_get_value(linked_list* ll, int index) { 
 	if (index >= ll->size || index <0) {
 		return -1; // out of range
 	}
@@ -431,7 +431,7 @@ int* linked_list_get_value(linked_list* ll, int index) {
 	} //chạy xong 3 lần thì tới vị trí thứ 4 cần tìm sau đó lấy giá trị của nó 
 	return temp->value; // miễn return là thoát hàm 
 } 
-void linked_list_get_removed(linked_list* ll, int index) {
+void linked_list_get_removed(linked_list* ll, int index) { //giả sử xóa 30 -> link 10 với 40, bỏ qua 30
 	if (index < 0 || index >= ll->size)
 	{
 		return;
